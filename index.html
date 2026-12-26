@@ -3,79 +3,269 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f8f5ef">
+<meta name="theme-color" content="#f8f6f1">
+
 <title>My Culture Diary</title>
 
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#f8f6f1;color:#39352f;
- font-family:"Noto Sans KR",sans-serif;
+* {box-sizing:border-box;}
+
+body {
+ margin:0;
+ background:#f8f6f1;
+ color:#39352f;
+ font-family:Arial,"Noto Sans KR",sans-serif;
 }
-header{
- background:#eee8dc;padding:28px 20px 24px;
+
+header {
+ background:#eee9dd;
  text-align:center;
+ padding:35px 15px;
 }
-header h1{
+
+header h1 {
  font-family:Georgia,serif;
- font-size:29px;letter-spacing:1px;
- color:#786346;margin:0;
+ color:#826b4c;
+ font-size:34px;
+ margin:10px 0;
 }
-header p{font-size:13px;color:#817765;margin:9px 0 0}
-.stats{
- display:flex;justify-content:space-around;
- padding:20px 5px;background:white;
+
+header p {
+ color:#8b806e;
+ margin:12px 0;
+}
+
+.stats {
+ display:flex;
+ background:white;
+ padding:22px 5px;
  text-align:center;
 }
-.stat strong{display:block;font-size:23px;color:#9b8054}
-.stat span{font-size:12px;color:#888}
-main{max-width:700px;margin:auto;padding:16px}
-button{
- border:0;border-radius:8px;padding:11px 15px;
- background:#92794f;color:white;font-size:14px;
+
+.stat {
+ flex:1;
+}
+
+.stat strong {
+ display:block;
+ color:#a0875b;
+ font-size:27px;
+ margin-bottom:8px;
+}
+
+.stat span {
+ color:#888;
+ font-size:14px;
+}
+
+.actions {
+ display:flex;
+ gap:10px;
+ padding:15px;
+}
+
+button {
+ border:0;
+ border-radius:12px;
+ padding:14px 10px;
+ font-size:15px;
  cursor:pointer;
 }
-button.secondary{background:#e9e3d8;color:#51483b}
-button.danger{background:#a75b53}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
-.toolbar button{flex:1}
-input,select,textarea{
- width:100%;padding:12px;margin-top:6px;
- border:1px solid #ddd5c8;border-radius:7px;
- background:white;font-size:15px;color:#39352f;
+
+.primary {
+ background:#967c51;
+ color:white;
+ flex:1;
 }
-label{display:block;font-size:13px;margin-top:13px;color:#6d6252}
-.formbox{
- background:white;padding:19px;border-radius:12px;
- margin-bottom:20px;border:1px solid #e9e2d7;
+
+.secondary {
+ background:#e9e4d8;
+ color:#554b3e;
+ flex:1;
 }
-.formbox h2{font-size:19px;color:#806b49;margin-top:0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.card{
- background:white;border-radius:12px;
- margin-bottom:15px;overflow:hidden;
- border:1px solid #e8e1d7;
- box-shadow:0 2px 6px #00000008;
+
+.search {
+ padding:10px 15px;
 }
-.card img.cover{
- width:100%;height:190px;object-fit:cover;
- background:#eee;
+
+.search input {
+ width:100%;
+ padding:13px;
+ border:1px solid #ddd;
+ border-radius:10px;
+ font-size:15px;
 }
-.cardbody{padding:15px}
-.card h3{margin:0 0 8px;font-size:19px;color:#65543b}
-.meta{font-size:13px;color:#888;margin:5px 0}
-.review{font-size:14px;line-height:1.7;color:#555}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
-.actions button{font-size:12px;padding:8px 11px}
-.photos{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
-.photos img{width:90px;height:90px;object-fit:cover;border-radius:6px}
-.hidden{display:none}
-.empty{text-align:center;padding:45px 10px;color:#999;line-height:2}
-.favorite{color:#c69b40;font-size:20px;float:right;cursor:pointer}
-footer{text-align:center;color:#aaa;font-size:11px;padding:25px}
-@media(max-width:450px){
- .grid{grid-template-columns:1fr}
- header h1{font-size:25px}
+
+.filters {
+ display:flex;
+ gap:8px;
+ padding:0 15px 12px;
+}
+
+.filters button {
+ background:#e9e4d8;
+ color:#655944;
+}
+
+.filters button.active {
+ background:#967c51;
+ color:white;
+}
+
+.list {
+ padding:5px 15px 40px;
+}
+
+.card {
+ background:white;
+ border-radius:14px;
+ padding:15px;
+ margin-bottom:15px;
+ box-shadow:0 2px 7px #0000000b;
+}
+
+.card img {
+ width:100%;
+ max-height:230px;
+ object-fit:cover;
+ border-radius:10px;
+ margin:10px 0;
+}
+
+.card h3 {
+ color:#796344;
+ margin:5px 0 10px;
+ font-size:20px;
+}
+
+.card .date {
+ color:#a0875b;
+ font-weight:bold;
+}
+
+.card p {
+ font-size:14px;
+ line-height:1.7;
+ white-space:pre-wrap;
+}
+
+.card-actions {
+ display:flex;
+ gap:8px;
+ margin-top:12px;
+}
+
+.card-actions button {
+ flex:1;
+ background:#eee9dd;
+ color:#554b3e;
+ font-size:13px;
+}
+
+.card-actions .delete {
+ background:#f5e7e4;
+ color:#a34b40;
+}
+
+.empty {
+ text-align:center;
+ color:#999;
+ padding:60px 10px;
+}
+
+/* 등록 팝업 */
+
+.modal {
+ position:fixed;
+ inset:0;
+ background:#0008;
+ z-index:1000;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:12px;
+}
+
+.modal[hidden] {
+ display:none;
+}
+
+.modal-box {
+ background:white;
+ width:100%;
+ max-width:500px;
+ max-height:90vh;
+ overflow-y:auto;
+ border-radius:18px;
+ padding:22px;
+}
+
+.modal-box h2 {
+ color:#806b4c;
+ margin-top:0;
+}
+
+.modal-box label {
+ display:block;
+ margin:14px 0 6px;
+ font-size:14px;
+ font-weight:bold;
+}
+
+.modal-box input,
+.modal-box select,
+.modal-box textarea {
+ width:100%;
+ padding:12px;
+ border:1px solid #ddd;
+ border-radius:8px;
+ font-size:15px;
+ background:white;
+}
+
+.modal-box textarea {
+ min-height:90px;
+ resize:vertical;
+}
+
+.modal-buttons {
+ display:flex;
+ gap:10px;
+ margin-top:20px;
+}
+
+.modal-buttons button {
+ flex:1;
+}
+
+.save {
+ background:#967c51;
+ color:white;
+}
+
+.cancel {
+ background:#eee9dd;
+ color:#554b3e;
+}
+
+#photoPreview {
+ display:flex;
+ flex-wrap:wrap;
+ gap:7px;
+ margin-top:10px;
+}
+
+#photoPreview img {
+ width:75px;
+ height:75px;
+ object-fit:cover;
+ border-radius:8px;
+}
+
+.favorite {
+ color:#c18b36;
+ font-size:20px;
+ float:right;
 }
 </style>
 </head>
@@ -83,47 +273,121 @@ footer{text-align:center;color:#aaa;font-size:11px;padding:25px}
 <body>
 
 <header>
- <h1>My Culture Diary</h1>
- <p>나의 문화예술 공연 관람 일지</p>
+<h1>My Culture Diary</h1>
+<p>나의 문화예술 공연 관람 일지</p>
 </header>
 
 <section class="stats">
- <div class="stat"><strong id="total">0</strong><span>총 관람 공연</span></div>
- <div class="stat"><strong id="yearTotal">0</strong><span>올해 관람</span></div>
- <div class="stat"><strong id="favoriteTotal">0</strong><span>즐겨찾기</span></div>
+ <div class="stat">
+  <strong id="total">0</strong>
+  <span>총 관람 공연</span>
+ </div>
+ <div class="stat">
+  <strong id="yearTotal">0</strong>
+  <span>올해 관람</span>
+ </div>
+ <div class="stat">
+  <strong id="favoriteTotal">0</strong>
+  <span>즐겨찾기</span>
+ </div>
 </section>
 
-<main>
-
-<div class="toolbar">
- <button onclick="showForm()">＋ 공연 등록</button>
- <button class="secondary" onclick="exportData()">백업하기</button>
- <button class="secondary" onclick="document.getElementById('restore').click()">복원하기</button>
+<div class="actions">
+ <button class="primary" id="addBtn">＋ 공연 등록</button>
+ <button class="secondary" id="backupBtn">백업하기</button>
+ <button class="secondary" id="restoreBtn">복원하기</button>
 </div>
 
-<div id="formbox" class="formbox hidden">
- <h2 id="formTitle">새 공연 등록</h2>
+<div class="search">
+ <input id="searchInput" placeholder="공연명, 공연장, 출연진 검색">
+</div>
 
- <form id="recordForm">
- <input type="hidden" id="recordId">
+<div class="filters">
+ <button class="active" id="allBtn">전체 공연</button>
+ <button id="favoriteBtn">★ 즐겨찾기</button>
+</div>
 
- <label>공연명 *</label>
- <input id="title" required placeholder="예: 호두까기인형">
+<main class="list" id="list">
+ <div class="empty">아직 등록된 공연이 없습니다.</div>
+</main>
 
- <div class="grid">
- <div>
- <label>공연 분야</label>
- <select id="category">
- <option>발레</option>
- <option>뮤지컬</option>
- <option>오페라</option>
- <option>연극</option>
- <option>클래식</option>
- <option>콘서트</option>
- <option>무용</option>
- <option>전시회</option>
- <option>기타</option>
- </select>
- </div>
- <div>
- <
+<input type="file" id="restoreFile"
+ accept=".json,application/json" hidden>
+
+<!-- 공연 등록 팝업 -->
+
+<div class="modal" id="modal" hidden>
+
+<div class="modal-box">
+
+<h2 id="formTitle">공연 등록</h2>
+
+<form id="performanceForm">
+
+<label>공연명 *</label>
+<input id="title" required placeholder="공연 제목">
+
+<label>공연 종류</label>
+<select id="category">
+<option>뮤지컬</option>
+<option>연극</option>
+<option>클래식</option>
+<option>오페라</option>
+<option>발레</option>
+<option>콘서트</option>
+<option>국악</option>
+<option>전시회</option>
+<option>기타</option>
+</select>
+
+<label>공연 날짜 *</label>
+<input type="date" id="date" required>
+
+<label>공연 시간</label>
+<input type="time" id="time">
+
+<label>공연장</label>
+<input id="place" placeholder="공연장 이름">
+
+<label>좌석 정보</label>
+<input id="seat" placeholder="예: B구역 5열 12번">
+
+<label>출연진</label>
+<textarea id="cast" placeholder="출연 배우, 연주자, 지휘자 등"></textarea>
+
+<label>관람 소감</label>
+<textarea id="review" placeholder="공연을 관람한 느낌과 기억에 남는 장면"></textarea>
+
+<label>사진 첨부</label>
+<input type="file" id="photos"
+ accept="image/*" multiple>
+
+<div id="photoPreview"></div>
+
+<div class="modal-buttons">
+ <button type="submit" class="save">저장하기</button>
+ <button type="button" class="cancel" id="cancelBtn">취소</button>
+</div>
+
+</form>
+</div>
+</div>
+
+<script>
+
+const DB_NAME = "CultureDiaryDB";
+const STORE = "performances";
+
+let db;
+let editingId = null;
+let favoriteMode = false;
+let existingPhotos = [];
+
+const $ = id => document.getElementById(id);
+
+function openDB() {
+ return new Promise((resolve,reject) => {
+  const request = indexedDB.open(DB_NAME,1);
+
+  request.onupgradeneeded = () => {
+   const database = request
