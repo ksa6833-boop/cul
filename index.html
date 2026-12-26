@@ -23,7 +23,6 @@ main{max-width:900px;margin:0 auto;padding:0 14px 40px}
 .records{background:#fffaf2;border:1px solid #e4d2b5;border-radius:16px;padding:16px;margin-top:18px}
 .records-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
 .records h2{margin:0;font-size:20px}
-.head-actions{display:flex;gap:6px;flex-wrap:wrap}
 .toggle-btn{border:1px solid #d8c4a3;background:#fff;border-radius:999px;padding:7px 13px;cursor:pointer;color:#573b28;font-size:13px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .tabs button{border:1px solid #d8c4a3;background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;color:#573b28}
@@ -74,10 +73,7 @@ textarea{min-height:110px;resize:vertical}
   <section class="records">
     <div class="records-head">
       <h2 id="listTitle">나의 활동 기록</h2>
-      <div class="head-actions">
-        <button type="button" class="toggle-btn" id="exportBtn">records.json 저장</button>
-        <button type="button" class="toggle-btn" id="toggleList">자료 펼치기</button>
-      </div>
+      <button type="button" class="toggle-btn" id="toggleList">자료 펼치기</button>
     </div>
     <div class="storage-warn" id="storageWarn"></div>
     <div id="recordsBody" style="display:none">
@@ -102,7 +98,7 @@ textarea{min-height:110px;resize:vertical}
     <label class="photo-box" for="photos">🖼️ 사진 그림칸을 클릭해 사진 선택하기<br><span class="note">여러 장 선택할 수 있습니다. (저장 공간 절약을 위해 자동 압축됩니다.)</span><input id="photos" type="file" accept="image/*" multiple></label>
     <div class="preview" id="preview"></div>
     <button class="save" type="submit">기록 저장하기</button>
-    <p class="note">새로 쓴 기록은 브라우저에 임시 저장됩니다. 영구 보관하려면 상단의 'records.json 저장'을 눌러 같은 폴더의 파일에 덮어써 주세요.</p>
+    <p class="note">기록은 이 브라우저의 저장공간에 보관됩니다. 브라우저 데이터 삭제 시 기록도 삭제될 수 있습니다.</p>
   </form>
 </dialog>
 
@@ -124,8 +120,13 @@ const STORAGE_KEY="cultureDiaryRecords";
 let selectedCategory="전체", editingId=null, currentCategory="영화", chosenFiles=[], listCollapsed=true, fileLoaded=false;
 const $=id=>document.getElementById(id);
 const dialog=$("editor"), detailModal=$("detailModal");
+
+function isPlaceholder(r){
+  return r && r.id==="rec-001" && r.title==="여기에 영화 제목 입력";
+}
+
 let records=[];
-try{records=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]")}catch(e){records=[]}
+try{records=(JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]")||[]).filter(r=>!isPlaceholder(r))}catch(e){records=[]}
 
 function showWarn(msg){
   const el=$("storageWarn");
@@ -139,7 +140,7 @@ function persist(){
     showWarn("");
     return true;
   }catch(e){
-    showWarn("브라우저 저장 공간이 가득 찼습니다. 'records.json 저장'으로 파일을 내려받아 저장소에 업로드하세요.");
+    showWarn("브라우저 저장 공간이 가득 차서 기록이 저장되지 않았습니다. 사진을 줄여 다시 시도해 주세요.");
     return false;
   }
 }
@@ -152,15 +153,13 @@ async function loadFromFile(force=false){
     const fileRecords=await res.json();
     if(!Array.isArray(fileRecords))return;
     const byId=new Map();
-    fileRecords.forEach(r=>{if(r&&r.id)byId.set(r.id,r)});
-    records.forEach(r=>{if(r&&r.id)byId.set(r.id,r)});
+    fileRecords.filter(r=>r && r.id && !isPlaceholder(r)).forEach(r=>byId.set(r.id,r));
+    records.filter(r=>r && r.id && !isPlaceholder(r)).forEach(r=>byId.set(r.id,r));
     records=[...byId.values()];
     fileLoaded=true;
     persist();
     render();
-  }catch(e){
-    // records.json이 없거나 로컬 file:// 환경일 때는 무시
-  }
+  }catch(e){}
 }
 
 function compressImage(file,maxSide=1000,quality=0.72){
@@ -212,15 +211,6 @@ $("toggleList").onclick=async()=>{
   listCollapsed=!listCollapsed;
   render();
   if(!listCollapsed)await loadFromFile();
-};
-
-$("exportBtn").onclick=()=>{
-  const blob=new Blob([JSON.stringify(records,null,2)],{type:"application/json"});
-  const a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);
-  a.download="records.json";
-  a.click();
-  URL.revokeObjectURL(a.href);
 };
 
 $("photos").addEventListener("change",async e=>{
