@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f5ef">
+<title>My Culture Diary</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#f8f6f1;color:#39352f;
+ font-family:"Noto Sans KR",sans-serif;
+}
+header{
+ background:#eee8dc;padding:28px 20px 24px;
+ text-align:center;
+}
+header h1{
+ font-family:Georgia,serif;
+ font-size:29px;letter-spacing:1px;
+ color:#786346;margin:0;
+}
+header p{font-size:13px;color:#817765;margin:9px 0 0}
+.stats{
+ display:flex;justify-content:space-around;
+ padding:20px 5px;background:white;
+ text-align:center;
+}
+.stat strong{display:block;font-size:23px;color:#9b8054}
+.stat span{font-size:12px;color:#888}
+main{max-width:700px;margin:auto;padding:16px}
+button{
+ border:0;border-radius:8px;padding:11px 15px;
+ background:#92794f;color:white;font-size:14px;
+ cursor:pointer;
+}
+button.secondary{background:#e9e3d8;color:#51483b}
+button.danger{background:#a75b53}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+.toolbar button{flex:1}
+input,select,textarea{
+ width:100%;padding:12px;margin-top:6px;
+ border:1px solid #ddd5c8;border-radius:7px;
+ background:white;font-size:15px;color:#39352f;
+}
+label{display:block;font-size:13px;margin-top:13px;color:#6d6252}
+.formbox{
+ background:white;padding:19px;border-radius:12px;
+ margin-bottom:20px;border:1px solid #e9e2d7;
+}
+.formbox h2{font-size:19px;color:#806b49;margin-top:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{
+ background:white;border-radius:12px;
+ margin-bottom:15px;overflow:hidden;
+ border:1px solid #e8e1d7;
+ box-shadow:0 2px 6px #00000008;
+}
+.card img.cover{
+ width:100%;height:190px;object-fit:cover;
+ background:#eee;
+}
+.cardbody{padding:15px}
+.card h3{margin:0 0 8px;font-size:19px;color:#65543b}
+.meta{font-size:13px;color:#888;margin:5px 0}
+.review{font-size:14px;line-height:1.7;color:#555}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.actions button{font-size:12px;padding:8px 11px}
+.photos{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.photos img{width:90px;height:90px;object-fit:cover;border-radius:6px}
+.hidden{display:none}
+.empty{text-align:center;padding:45px 10px;color:#999;line-height:2}
+.favorite{color:#c69b40;font-size:20px;float:right;cursor:pointer}
+footer{text-align:center;color:#aaa;font-size:11px;padding:25px}
+@media(max-width:450px){
+ .grid{grid-template-columns:1fr}
+ header h1{font-size:25px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <h1>My Culture Diary</h1>
+ <p>나의 문화예술 공연 관람 일지</p>
+</header>
+
+<section class="stats">
+ <div class="stat"><strong id="total">0</strong><span>총 관람 공연</span></div>
+ <div class="stat"><strong id="yearTotal">0</strong><span>올해 관람</span></div>
+ <div class="stat"><strong id="favoriteTotal">0</strong><span>즐겨찾기</span></div>
+</section>
+
+<main>
+
+<div class="toolbar">
+ <button onclick="showForm()">＋ 공연 등록</button>
+ <button class="secondary" onclick="exportData()">백업하기</button>
+ <button class="secondary" onclick="document.getElementById('restore').click()">복원하기</button>
+</div>
+
+<div id="formbox" class="formbox hidden">
+ <h2 id="formTitle">새 공연 등록</h2>
+
+ <form id="recordForm">
+ <input type="hidden" id="recordId">
+
+ <label>공연명 *</label>
+ <input id="title" required placeholder="예: 호두까기인형">
+
+ <div class="grid">
+ <div>
+ <label>공연 분야</label>
+ <select id="category">
+ <option>발레</option>
+ <option>뮤지컬</option>
+ <option>오페라</option>
+ <option>연극</option>
+ <option>클래식</option>
+ <option>콘서트</option>
+ <option>무용</option>
+ <option>전시회</option>
+ <option>기타</option>
+ </select>
+ </div>
+ <div>
+ <
