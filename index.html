@@ -21,8 +21,9 @@ main{max-width:900px;margin:0 auto;padding:0 14px 40px}
 .travel{left:50%;top:62%;width:47%;height:34%}
 .hint{text-align:center;color:#8d704e;font-size:13px;margin:12px}
 .records{background:#fffaf2;border:1px solid #e4d2b5;border-radius:16px;padding:16px;margin-top:18px}
-.records-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.records-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
 .records h2{margin:0;font-size:20px}
+.head-actions{display:flex;gap:6px;flex-wrap:wrap}
 .toggle-btn{border:1px solid #d8c4a3;background:#fff;border-radius:999px;padding:7px 13px;cursor:pointer;color:#573b28;font-size:13px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .tabs button{border:1px solid #d8c4a3;background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;color:#573b28}
@@ -34,6 +35,7 @@ main{max-width:900px;margin:0 auto;padding:0 14px 40px}
 .actions{display:flex;gap:6px}
 .actions button{border:0;background:#f1e7d8;padding:7px 10px;border-radius:8px;cursor:pointer}
 .empty{color:#95836d;text-align:center;padding:20px}
+.storage-warn{background:#fff2dc;border:1px solid #e5b869;color:#6c4312;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:12px;display:none}
 dialog{border:0;border-radius:18px;padding:0;width:min(600px,calc(100% - 24px));max-height:90vh;box-shadow:0 20px 70px #24170b55}
 dialog::backdrop{background:#21170f88}
 .modal-head{background:#fff5e6;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
@@ -72,8 +74,14 @@ textarea{min-height:110px;resize:vertical}
   <section class="records">
     <div class="records-head">
       <h2 id="listTitle">나의 활동 기록</h2>
-      <button type="button" class="toggle-btn" id="toggleList">기록 접기</button>
+      <div class="head-actions">
+        <button type="button" class="toggle-btn" id="exportBtn">records.json 저장</button>
+        <button type="button" class="toggle-btn" id="importBtn">파일 불러오기</button>
+        <button type="button" class="toggle-btn" id="toggleList">기록 접기</button>
+      </div>
     </div>
+    <input type="file" id="importFile" accept="application/json" style="display:none">
+    <div class="storage-warn" id="storageWarn"></div>
     <div id="recordsBody">
       <div class="tabs" id="tabs"></div>
       <div id="recordList"></div>
@@ -93,10 +101,10 @@ textarea{min-height:110px;resize:vertical}
     <label for="companions">누구와 함께했나요?</label><input id="companions" placeholder="가족, 친구, 동료, 혼자 등">
     <label for="intro">작품이나 공연 소개 / 여행 기록</label><textarea id="intro" placeholder="작품 내용, 줄거리, 출연진, 인상 깊었던 장면이나 여행 이야기를 적어주세요."></textarea>
     <label>사진 첨부</label>
-    <label class="photo-box" for="photos">🖼️ 사진 그림칸을 클릭해 사진 선택하기<br><span class="note">여러 장 선택할 수 있습니다.</span><input id="photos" type="file" accept="image/*" multiple></label>
+    <label class="photo-box" for="photos">🖼️ 사진 그림칸을 클릭해 사진 선택하기<br><span class="note">여러 장 선택할 수 있습니다. (저장 공간 절약을 위해 자동 압축됩니다.)</span><input id="photos" type="file" accept="image/*" multiple></label>
     <div class="preview" id="preview"></div>
     <button class="save" type="submit">기록 저장하기</button>
-    <p class="note">기록은 이 브라우저의 저장공간에 보관됩니다. 브라우저 데이터 삭제 시 기록도 삭제될 수 있으니 정기적으로 백업하세요.</p>
+    <p class="note">새로 쓴 기록은 브라우저에 임시 저장됩니다. 영구 보관하려면 상단의 'records.json 저장'을 눌러 같은 폴더의 파일에 덮어써 주세요.</p>
   </form>
 </dialog>
 
@@ -114,12 +122,66 @@ textarea{min-height:110px;resize:vertical}
 
 <script>
 const categories=["전체","영화","공연","전시","여행"];
+const STORAGE_KEY="cultureDiaryRecords";
 let selectedCategory="전체", editingId=null, currentCategory="영화", chosenFiles=[], listCollapsed=false;
 const $=id=>document.getElementById(id);
 const dialog=$("editor"), detailModal=$("detailModal");
 let records=[];
-try{records=JSON.parse(localStorage.getItem("cultureDiaryRecords")||"[]")}catch(e){records=[]}
-function persist(){localStorage.setItem("cultureDiaryRecords",JSON.stringify(records))}
+try{records=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]")}catch(e){records=[]}
+
+function showWarn(msg){
+  const el=$("storageWarn");
+  el.textContent=msg;
+  el.style.display=msg?"block":"none";
+}
+
+function persist(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(records));
+    showWarn("");
+    return true;
+  }catch(e){
+    showWarn("브라우저 저장 공간이 가득 찼습니다. 'records.json 저장'으로 파일을 내려받아 저장소에 업로드하세요.");
+    return false;
+  }
+}
+
+async function loadFromFile(){
+  try{
+    const res=await fetch("./records.json?v="+Date.now(),{cache:"no-store"});
+    if(!res.ok)return;
+    const fileRecords=await res.json();
+    if(!Array.isArray(fileRecords))return;
+    const byId=new Map();
+    fileRecords.forEach(r=>{if(r&&r.id)byId.set(r.id,r)});
+    records.forEach(r=>{if(r&&r.id)byId.set(r.id,r)});
+    records=[...byId.values()];
+    persist();
+    render();
+  }catch(e){
+    // records.json이 아직 없거나 로컬 file://로 열었을 때는 무시
+  }
+}
+
+function compressImage(file,maxSide=1000,quality=0.72){
+  return new Promise(resolve=>{
+    const reader=new FileReader();
+    reader.onload=()=>{
+      const img=new Image();
+      img.onload=()=>{
+        const scale=Math.min(1,maxSide/Math.max(img.width,img.height));
+        const canvas=document.createElement("canvas");
+        canvas.width=Math.max(1,Math.round(img.width*scale));
+        canvas.height=Math.max(1,Math.round(img.height*scale));
+        canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+        resolve(canvas.toDataURL("image/jpeg",quality));
+      };
+      img.onerror=()=>resolve(reader.result);
+      img.src=reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
 
 function openEditor(category,record=null){
   currentCategory=category;editingId=record?.id??null;chosenFiles=[];
@@ -148,27 +210,48 @@ $("close").onclick=()=>dialog.close();
 $("closeDetail").onclick=()=>detailModal.close();
 $("toggleList").onclick=()=>{listCollapsed=!listCollapsed;render()};
 
-$("photos").addEventListener("change",e=>{
+$("exportBtn").onclick=()=>{
+  const blob=new Blob([JSON.stringify(records,null,2)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="records.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+
+$("importBtn").onclick=()=>$("importFile").click();
+$("importFile").addEventListener("change",async e=>{
+  const file=e.target.files?.[0];
+  if(!file)return;
+  try{
+    const parsed=JSON.parse(await file.text());
+    if(!Array.isArray(parsed))throw new Error("형식 오류");
+    const byId=new Map(records.map(r=>[r.id,r]));
+    parsed.forEach(r=>{if(r&&r.id)byId.set(r.id,r)});
+    records=[...byId.values()];
+    if(persist()){render();alert("파일 기록을 불러왔습니다.");}
+  }catch{
+    alert("올바른 JSON 파일이 아닙니다.");
+  }
+  e.target.value="";
+});
+
+$("photos").addEventListener("change",async e=>{
   chosenFiles=[...e.target.files];
   $("preview").innerHTML="";
-  chosenFiles.forEach(file=>{
-    const reader=new FileReader();
-    reader.onload=()=>addPreview(reader.result);
-    reader.readAsDataURL(file);
-  });
+  for(const file of chosenFiles){
+    const compressed=await compressImage(file);
+    addPreview(compressed);
+  }
 });
 function addPreview(src){const img=document.createElement("img");img.src=src;$("preview").appendChild(img)}
 
 $("recordForm").addEventListener("submit",async e=>{
   e.preventDefault();
   const old=records.find(r=>r.id===editingId);
-  const newPhotos=await Promise.all(chosenFiles.map(file=>new Promise(resolve=>{
-    const reader=new FileReader();
-    reader.onload=()=>resolve(reader.result);
-    reader.readAsDataURL(file);
-  })));
+  const newPhotos=await Promise.all(chosenFiles.map(file=>compressImage(file)));
   const item={
-    id:editingId||crypto.randomUUID(),
+    id:editingId||(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2)),
     category:currentCategory,
     title:$("title").value.trim(),
     date:$("date").value,
@@ -177,8 +260,13 @@ $("recordForm").addEventListener("submit",async e=>{
     intro:$("intro").value.trim(),
     photos:[...(old?.photos||[]),...newPhotos]
   };
+  const prev=records;
   if(editingId)records=records.map(r=>r.id===editingId?item:r);else records.push(item);
-  persist();dialog.close();render();
+  if(!persist()){
+    records=prev;
+    return;
+  }
+  dialog.close();render();
 });
 
 function render(){
@@ -209,7 +297,9 @@ function render(){
     actions.append(edit,del);row.append(info,actions);$("recordList").appendChild(row);
   });
 }
+
 render();
+loadFromFile();
 </script>
 </body>
 </html>
