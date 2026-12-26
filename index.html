@@ -76,13 +76,11 @@ textarea{min-height:110px;resize:vertical}
       <h2 id="listTitle">나의 활동 기록</h2>
       <div class="head-actions">
         <button type="button" class="toggle-btn" id="exportBtn">records.json 저장</button>
-        <button type="button" class="toggle-btn" id="importBtn">파일 불러오기</button>
-        <button type="button" class="toggle-btn" id="toggleList">기록 접기</button>
+        <button type="button" class="toggle-btn" id="toggleList">자료 펼치기</button>
       </div>
     </div>
-    <input type="file" id="importFile" accept="application/json" style="display:none">
     <div class="storage-warn" id="storageWarn"></div>
-    <div id="recordsBody">
+    <div id="recordsBody" style="display:none">
       <div class="tabs" id="tabs"></div>
       <div id="recordList"></div>
     </div>
@@ -123,7 +121,7 @@ textarea{min-height:110px;resize:vertical}
 <script>
 const categories=["전체","영화","공연","전시","여행"];
 const STORAGE_KEY="cultureDiaryRecords";
-let selectedCategory="전체", editingId=null, currentCategory="영화", chosenFiles=[], listCollapsed=false;
+let selectedCategory="전체", editingId=null, currentCategory="영화", chosenFiles=[], listCollapsed=true, fileLoaded=false;
 const $=id=>document.getElementById(id);
 const dialog=$("editor"), detailModal=$("detailModal");
 let records=[];
@@ -146,7 +144,8 @@ function persist(){
   }
 }
 
-async function loadFromFile(){
+async function loadFromFile(force=false){
+  if(fileLoaded && !force)return;
   try{
     const res=await fetch("./records.json?v="+Date.now(),{cache:"no-store"});
     if(!res.ok)return;
@@ -156,10 +155,11 @@ async function loadFromFile(){
     fileRecords.forEach(r=>{if(r&&r.id)byId.set(r.id,r)});
     records.forEach(r=>{if(r&&r.id)byId.set(r.id,r)});
     records=[...byId.values()];
+    fileLoaded=true;
     persist();
     render();
   }catch(e){
-    // records.json이 아직 없거나 로컬 file://로 열었을 때는 무시
+    // records.json이 없거나 로컬 file:// 환경일 때는 무시
   }
 }
 
@@ -208,7 +208,11 @@ function openDetail(r){
 document.querySelectorAll(".hotspot").forEach(b=>b.addEventListener("click",()=>openEditor(b.dataset.category)));
 $("close").onclick=()=>dialog.close();
 $("closeDetail").onclick=()=>detailModal.close();
-$("toggleList").onclick=()=>{listCollapsed=!listCollapsed;render()};
+$("toggleList").onclick=async()=>{
+  listCollapsed=!listCollapsed;
+  render();
+  if(!listCollapsed)await loadFromFile();
+};
 
 $("exportBtn").onclick=()=>{
   const blob=new Blob([JSON.stringify(records,null,2)],{type:"application/json"});
@@ -218,23 +222,6 @@ $("exportBtn").onclick=()=>{
   a.click();
   URL.revokeObjectURL(a.href);
 };
-
-$("importBtn").onclick=()=>$("importFile").click();
-$("importFile").addEventListener("change",async e=>{
-  const file=e.target.files?.[0];
-  if(!file)return;
-  try{
-    const parsed=JSON.parse(await file.text());
-    if(!Array.isArray(parsed))throw new Error("형식 오류");
-    const byId=new Map(records.map(r=>[r.id,r]));
-    parsed.forEach(r=>{if(r&&r.id)byId.set(r.id,r)});
-    records=[...byId.values()];
-    if(persist()){render();alert("파일 기록을 불러왔습니다.");}
-  }catch{
-    alert("올바른 JSON 파일이 아닙니다.");
-  }
-  e.target.value="";
-});
 
 $("photos").addEventListener("change",async e=>{
   chosenFiles=[...e.target.files];
@@ -271,7 +258,7 @@ $("recordForm").addEventListener("submit",async e=>{
 
 function render(){
   $("recordsBody").style.display=listCollapsed?"none":"block";
-  $("toggleList").textContent=listCollapsed?"기록 펼치기":"기록 접기";
+  $("toggleList").textContent=listCollapsed?"자료 펼치기":"자료 접기";
   $("tabs").innerHTML="";
   categories.forEach(c=>{
     const b=document.createElement("button");
@@ -299,7 +286,6 @@ function render(){
 }
 
 render();
-loadFromFile();
 </script>
 </body>
 </html>
