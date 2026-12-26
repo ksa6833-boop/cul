@@ -1,393 +1,130 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f8f6f1">
-
-<title>My Culture Diary</title>
-
+<title>예술문화 활동일지</title>
 <style>
-* {box-sizing:border-box;}
-
-body {
- margin:0;
- background:#f8f6f1;
- color:#39352f;
- font-family:Arial,"Noto Sans KR",sans-serif;
-}
-
-header {
- background:#eee9dd;
- text-align:center;
- padding:35px 15px;
-}
-
-header h1 {
- font-family:Georgia,serif;
- color:#826b4c;
- font-size:34px;
- margin:10px 0;
-}
-
-header p {
- color:#8b806e;
- margin:12px 0;
-}
-
-.stats {
- display:flex;
- background:white;
- padding:22px 5px;
- text-align:center;
-}
-
-.stat {
- flex:1;
-}
-
-.stat strong {
- display:block;
- color:#a0875b;
- font-size:27px;
- margin-bottom:8px;
-}
-
-.stat span {
- color:#888;
- font-size:14px;
-}
-
-.actions {
- display:flex;
- gap:10px;
- padding:15px;
-}
-
-button {
- border:0;
- border-radius:12px;
- padding:14px 10px;
- font-size:15px;
- cursor:pointer;
-}
-
-.primary {
- background:#967c51;
- color:white;
- flex:1;
-}
-
-.secondary {
- background:#e9e4d8;
- color:#554b3e;
- flex:1;
-}
-
-.search {
- padding:10px 15px;
-}
-
-.search input {
- width:100%;
- padding:13px;
- border:1px solid #ddd;
- border-radius:10px;
- font-size:15px;
-}
-
-.filters {
- display:flex;
- gap:8px;
- padding:0 15px 12px;
-}
-
-.filters button {
- background:#e9e4d8;
- color:#655944;
-}
-
-.filters button.active {
- background:#967c51;
- color:white;
-}
-
-.list {
- padding:5px 15px 40px;
-}
-
-.card {
- background:white;
- border-radius:14px;
- padding:15px;
- margin-bottom:15px;
- box-shadow:0 2px 7px #0000000b;
-}
-
-.card img {
- width:100%;
- max-height:230px;
- object-fit:cover;
- border-radius:10px;
- margin:10px 0;
-}
-
-.card h3 {
- color:#796344;
- margin:5px 0 10px;
- font-size:20px;
-}
-
-.card .date {
- color:#a0875b;
- font-weight:bold;
-}
-
-.card p {
- font-size:14px;
- line-height:1.7;
- white-space:pre-wrap;
-}
-
-.card-actions {
- display:flex;
- gap:8px;
- margin-top:12px;
-}
-
-.card-actions button {
- flex:1;
- background:#eee9dd;
- color:#554b3e;
- font-size:13px;
-}
-
-.card-actions .delete {
- background:#f5e7e4;
- color:#a34b40;
-}
-
-.empty {
- text-align:center;
- color:#999;
- padding:60px 10px;
-}
-
-/* 등록 팝업 */
-
-.modal {
- position:fixed;
- inset:0;
- background:#0008;
- z-index:1000;
- display:flex;
- justify-content:center;
- align-items:center;
- padding:12px;
-}
-
-.modal[hidden] {
- display:none;
-}
-
-.modal-box {
- background:white;
- width:100%;
- max-width:500px;
- max-height:90vh;
- overflow-y:auto;
- border-radius:18px;
- padding:22px;
-}
-
-.modal-box h2 {
- color:#806b4c;
- margin-top:0;
-}
-
-.modal-box label {
- display:block;
- margin:14px 0 6px;
- font-size:14px;
- font-weight:bold;
-}
-
-.modal-box input,
-.modal-box select,
-.modal-box textarea {
- width:100%;
- padding:12px;
- border:1px solid #ddd;
- border-radius:8px;
- font-size:15px;
- background:white;
-}
-
-.modal-box textarea {
- min-height:90px;
- resize:vertical;
-}
-
-.modal-buttons {
- display:flex;
- gap:10px;
- margin-top:20px;
-}
-
-.modal-buttons button {
- flex:1;
-}
-
-.save {
- background:#967c51;
- color:white;
-}
-
-.cancel {
- background:#eee9dd;
- color:#554b3e;
-}
-
-#photoPreview {
- display:flex;
- flex-wrap:wrap;
- gap:7px;
- margin-top:10px;
-}
-
-#photoPreview img {
- width:75px;
- height:75px;
- object-fit:cover;
- border-radius:8px;
-}
-
-.favorite {
- color:#c18b36;
- font-size:20px;
- float:right;
-}
+*{box-sizing:border-box}body{margin:0;background:#f7f0e5;color:#402719;font-family:"Malgun Gothic",Arial,sans-serif}
+header{text-align:center;padding:20px 12px 10px}h1{margin:0;font-size:clamp(24px,4vw,38px);color:#57301e}
+.sub{color:#98713f;font-size:13px;margin-top:6px}
+main{max-width:900px;margin:0 auto;padding:0 14px 40px}
+.hero{position:relative;width:100%;line-height:0;border-radius:18px;overflow:hidden;box-shadow:0 5px 18px #8d693022}
+.hero img{width:100%;height:auto;display:block}
+.hotspot{position:absolute;border:0;background:transparent;cursor:pointer;border-radius:5%;transition:background .15s,outline .15s}
+.hotspot:hover,.hotspot:focus-visible{background:#ffffff18;outline:3px solid #d69a39;outline-offset:-3px}
+.movie{left:3%;top:25%;width:47%;height:37%}.show{left:50%;top:25%;width:47%;height:37%}
+.exhibit{left:3%;top:62%;width:47%;height:34%}.travel{left:50%;top:62%;width:47%;height:34%}
+.hint{text-align:center;color:#8d704e;font-size:13px;margin:12px}
+.records{background:#fffaf2;border:1px solid #e4d2b5;border-radius:16px;padding:16px;margin-top:18px}
+.records h2{margin:0 0 12px;font-size:20px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button,.action{border:1px solid #d8c4a3;background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;color:#573b28}
+.tabs button.active{background:#6c472c;color:white;border-color:#6c472c}
+.record{padding:12px 4px;border-top:1px solid #eee1ce;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.record strong{display:block}.muted{font-size:12px;color:#887763;margin-top:4px}
+.actions{display:flex;gap:6px}.actions button{border:0;background:#f1e7d8;padding:7px 10px;border-radius:8px;cursor:pointer}
+.empty{color:#95836d;text-align:center;padding:20px}
+dialog{border:0;border-radius:18px;padding:0;width:min(600px,calc(100% - 24px));max-height:90vh;box-shadow:0 20px 70px #24170b55}
+dialog::backdrop{background:#21170f88}.modal-head{background:#fff5e6;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
+.modal-head h2{margin:0;color:#60391f}.close{border:0;background:transparent;font-size:24px;cursor:pointer}
+form{padding:18px 20px;overflow:auto;max-height:calc(90vh - 70px)}
+label{display:block;font-weight:700;margin:13px 0 6px;color:#60432d}
+input,textarea{width:100%;padding:11px;border:1px solid #d9c9b2;border-radius:9px;font:inherit;background:white}
+textarea{min-height:110px;resize:vertical}
+.photo-box{border:2px dashed #c7a36d;border-radius:12px;padding:16px;text-align:center;background:#fffaf2;cursor:pointer}
+.photo-box input{display:none}.preview{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.preview img{width:90px;height:90px;object-fit:cover;border-radius:8px}
+.save{width:100%;margin-top:18px;background:#6c472c;color:white;border:0;border-radius:10px;padding:13px;font-size:16px;cursor:pointer}
+.note{font-size:12px;color:#887763;line-height:1.5}
+@media(max-width:500px){.records{padding:12px}.record{align-items:flex-start}.actions button{padding:7px}}
 </style>
 </head>
-
 <body>
-
-<header>
-<h1>My Culture Diary</h1>
-<p>나의 문화예술 공연 관람 일지</p>
-</header>
-
-<section class="stats">
- <div class="stat">
-  <strong id="total">0</strong>
-  <span>총 관람 공연</span>
- </div>
- <div class="stat">
-  <strong id="yearTotal">0</strong>
-  <span>올해 관람</span>
- </div>
- <div class="stat">
-  <strong id="favoriteTotal">0</strong>
-  <span>즐겨찾기</span>
- </div>
-</section>
-
-<div class="actions">
- <button class="primary" id="addBtn">＋ 공연 등록</button>
- <button class="secondary" id="backupBtn">백업하기</button>
- <button class="secondary" id="restoreBtn">복원하기</button>
-</div>
-
-<div class="search">
- <input id="searchInput" placeholder="공연명, 공연장, 출연진 검색">
-</div>
-
-<div class="filters">
- <button class="active" id="allBtn">전체 공연</button>
- <button id="favoriteBtn">★ 즐겨찾기</button>
-</div>
-
-<main class="list" id="list">
- <div class="empty">아직 등록된 공연이 없습니다.</div>
+<img src="./cul.png"
+     alt="예술문화활동일지"
+     style="width:100%; height:auto; display:block;">
+<header><h1>나의 예술문화 활동일지</h1><div class="sub">영화 · 공연 · 전시 · 여행, 소중한 순간을 기록하세요</div></header>
+<main>
+  <section class="hero" aria-label="예술문화 활동일지 메뉴">
+    <img src="assets/cul.png" alt="영화, 공연, 전시, 여행 메뉴 이미지">
+    <button class="hotspot movie" aria-label="영화 기록 작성" data-category="영화"></button>
+    <button class="hotspot show" aria-label="공연 기록 작성" data-category="공연"></button>
+    <button class="hotspot exhibit" aria-label="전시 기록 작성" data-category="전시"></button>
+    <button class="hotspot travel" aria-label="여행 기록 작성" data-category="여행"></button>
+  </section>
+  <p class="hint">그림 속 영화·공연·전시·여행 칸을 클릭하면 기록창이 열립니다.</p>
+  <section class="records">
+    <h2 id="listTitle">나의 활동 기록</h2>
+    <div class="tabs" id="tabs"></div>
+    <div id="recordList"></div>
+  </section>
 </main>
-
-<input type="file" id="restoreFile"
- accept=".json,application/json" hidden>
-
-<!-- 공연 등록 팝업 -->
-
-<div class="modal" id="modal" hidden>
-
-<div class="modal-box">
-
-<h2 id="formTitle">공연 등록</h2>
-
-<form id="performanceForm">
-
-<label>공연명 *</label>
-<input id="title" required placeholder="공연 제목">
-
-<label>공연 종류</label>
-<select id="category">
-<option>뮤지컬</option>
-<option>연극</option>
-<option>클래식</option>
-<option>오페라</option>
-<option>발레</option>
-<option>콘서트</option>
-<option>국악</option>
-<option>전시회</option>
-<option>기타</option>
-</select>
-
-<label>공연 날짜 *</label>
-<input type="date" id="date" required>
-
-<label>공연 시간</label>
-<input type="time" id="time">
-
-<label>공연장</label>
-<input id="place" placeholder="공연장 이름">
-
-<label>좌석 정보</label>
-<input id="seat" placeholder="예: B구역 5열 12번">
-
-<label>출연진</label>
-<textarea id="cast" placeholder="출연 배우, 연주자, 지휘자 등"></textarea>
-
-<label>관람 소감</label>
-<textarea id="review" placeholder="공연을 관람한 느낌과 기억에 남는 장면"></textarea>
-
-<label>사진 첨부</label>
-<input type="file" id="photos"
- accept="image/*" multiple>
-
-<div id="photoPreview"></div>
-
-<div class="modal-buttons">
- <button type="submit" class="save">저장하기</button>
- <button type="button" class="cancel" id="cancelBtn">취소</button>
-</div>
-
-</form>
-</div>
-</div>
-
+<dialog id="editor">
+  <div class="modal-head"><h2 id="modalTitle">활동 기록 작성</h2><button class="close" type="button" id="close">×</button></div>
+  <form id="recordForm">
+    <label for="title">제목</label><input id="title" required placeholder="영화명, 공연명, 전시명 또는 여행지">
+    <label for="date">날짜</label><input id="date" type="date" required>
+    <label for="place">장소</label><input id="place" placeholder="극장, 공연장, 미술관, 여행지 등">
+    <label for="companions">누구와 함께했나요?</label><input id="companions" placeholder="가족, 친구, 동료, 혼자 등">
+    <label for="intro">작품이나 공연 소개 / 여행 기록</label><textarea id="intro" placeholder="작품 내용, 줄거리, 출연진, 인상 깊었던 장면이나 여행 이야기를 적어주세요."></textarea>
+    <label>사진 첨부</label>
+    <label class="photo-box" for="photos">🖼️ 사진 그림칸을 클릭해 사진 선택하기<br><span class="note">여러 장 선택할 수 있습니다.</span><input id="photos" type="file" accept="image/*" multiple></label>
+    <div class="preview" id="preview"></div>
+    <button class="save" type="submit">기록 저장하기</button>
+    <p class="note">기록은 이 브라우저의 저장공간에 보관됩니다. 브라우저 데이터 삭제 시 기록도 삭제될 수 있으니 정기적으로 백업하세요.</p>
+  </form>
+</dialog>
 <script>
-
-const DB_NAME = "CultureDiaryDB";
-const STORE = "performances";
-
-let db;
-let editingId = null;
-let favoriteMode = false;
-let existingPhotos = [];
-
-const $ = id => document.getElementById(id);
-
-function openDB() {
- return new Promise((resolve,reject) => {
-  const request = indexedDB.open(DB_NAME,1);
-
-  request.onupgradeneeded = () => {
-   const database = request
+const categories=["전체","영화","공연","전시","여행"];
+let selectedCategory="전체", editingId=null, currentCategory="영화", chosenFiles=[];
+const $=id=>document.getElementById(id);
+const dialog=$("editor");
+let records=[];
+try{records=JSON.parse(localStorage.getItem("cultureDiaryRecords")||"[]")}catch(e){records=[]}
+function persist(){localStorage.setItem("cultureDiaryRecords",JSON.stringify(records))}
+function openEditor(category,record=null){
+ currentCategory=category;editingId=record?.id??null;chosenFiles=[];
+ $("modalTitle").textContent=(record?"기록 수정":"기록 작성")+" · "+category;
+ $("title").value=record?.title||"";$("date").value=record?.date||new Date().toISOString().slice(0,10);
+ $("place").value=record?.place||"";$("companions").value=record?.companions||"";$("intro").value=record?.intro||"";
+ $("photos").value="";$("preview").innerHTML="";
+ (record?.photos||[]).forEach(src=>addPreview(src));
+ dialog.showModal();
+}
+document.querySelectorAll(".hotspot").forEach(b=>b.addEventListener("click",()=>openEditor(b.dataset.category)));
+$("close").onclick=()=>dialog.close();
+$("photos").addEventListener("change",e=>{
+ chosenFiles=[...e.target.files];
+ $("preview").innerHTML="";
+ chosenFiles.forEach(file=>{const reader=new FileReader();reader.onload=()=>addPreview(reader.result);reader.readAsDataURL(file)});
+});
+function addPreview(src){const img=document.createElement("img");img.src=src;$("preview").appendChild(img)}
+$("recordForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const old=records.find(r=>r.id===editingId);
+ const newPhotos=await Promise.all(chosenFiles.map(file=>new Promise(resolve=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.readAsDataURL(file)})));
+ const item={id:editingId||crypto.randomUUID(),category:currentCategory,title:$("title").value.trim(),date:$("date").value,place:$("place").value.trim(),companions:$("companions").value.trim(),intro:$("intro").value.trim(),photos:[...(old?.photos||[]),...newPhotos]};
+ if(editingId)records=records.map(r=>r.id===editingId?item:r);else records.push(item);
+ persist();dialog.close();render();
+});
+function render(){
+ $("tabs").innerHTML="";
+ categories.forEach(c=>{const b=document.createElement("button");b.textContent=c;b.className=c===selectedCategory?"active":"";b.onclick=()=>{selectedCategory=c;render()};$("tabs").appendChild(b)});
+ $("listTitle").textContent=selectedCategory==="전체"?"나의 활동 기록":selectedCategory+" 기록";
+ const list=records.filter(r=>selectedCategory==="전체"||r.category===selectedCategory).sort((a,b)=>b.date.localeCompare(a.date));
+ $("recordList").innerHTML="";
+ if(!list.length){$("recordList").innerHTML='<div class="empty">아직 저장된 기록이 없습니다.</div>';return}
+ list.forEach(r=>{
+  const row=document.createElement("div");row.className="record";
+  const info=document.createElement("div");const strong=document.createElement("strong");strong.textContent=r.title;
+  const meta=document.createElement("div");meta.className="muted";meta.textContent=`${r.date} · ${r.category}${r.place?" · "+r.place:""}`;
+  info.append(strong,meta);
+  const actions=document.createElement("div");actions.className="actions";
+  const edit=document.createElement("button");edit.textContent="수정";edit.onclick=()=>openEditor(r.category,r);
+  const del=document.createElement("button");del.textContent="삭제";del.onclick=()=>{if(confirm("이 기록을 삭제할까요?")){records=records.filter(x=>x.id!==r.id);persist();render()}};
+  actions.append(edit,del);row.append(info,actions);$("recordList").appendChild(row);
+ });
+}
+render();
+</script>
+</body></html>
