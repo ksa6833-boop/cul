@@ -20,40 +20,40 @@ main{max-width:900px;margin:0 auto;padding:0 14px 40px}
 .exhibit{left:3%;top:62%;width:47%;height:34%}
 .travel{left:50%;top:62%;width:47%;height:34%}
 .hint{text-align:center;color:#8d704e;font-size:13px;margin:12px}
-.records{background:#fffaf2;border:1px solid #e4d2b5;border-radius:16px;padding:16px;margin-top:18px}
-.records-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
-.records h2{margin:0;font-size:20px}
-.toggle-btn{border:1px solid #d8c4a3;background:#fff;border-radius:999px;padding:7px 13px;cursor:pointer;color:#573b28;font-size:13px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.tabs button{border:1px solid #d8c4a3;background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;color:#573b28}
-.tabs button.active{background:#6c472c;color:#fff;border-color:#6c472c}
-.record{padding:12px 4px;border-top:1px solid #eee1ce;display:flex;justify-content:space-between;gap:10px;align-items:center}
-.record-info{cursor:pointer;flex:1}
-.record strong{display:block}
-.muted{font-size:12px;color:#887763;margin-top:4px}
-.actions{display:flex;gap:6px}
-.actions button{border:0;background:#f1e7d8;padding:7px 10px;border-radius:8px;cursor:pointer}
-.empty{color:#95836d;text-align:center;padding:20px}
-.storage-warn{background:#fff2dc;border:1px solid #e5b869;color:#6c4312;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:12px;display:none}
+
 dialog{border:0;border-radius:18px;padding:0;width:min(600px,calc(100% - 24px));max-height:90vh;box-shadow:0 20px 70px #24170b55}
 dialog::backdrop{background:#21170f88}
-.modal-head{background:#fff5e6;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
-.modal-head h2{margin:0;color:#60391f;font-size:20px}
-.close{border:0;background:transparent;font-size:24px;cursor:pointer}
-form,.detail-body{padding:18px 20px;overflow:auto;max-height:calc(90vh - 70px)}
-label{display:block;font-weight:700;margin:13px 0 6px;color:#60432d}
-input,textarea{width:100%;padding:11px;border:1px solid #d9c9b2;border-radius:9px;font:inherit;background:#fff}
-textarea{min-height:110px;resize:vertical}
-.photo-box{border:2px dashed #c7a36d;border-radius:12px;padding:16px;text-align:center;background:#fffaf2;cursor:pointer}
+.modal-head{background:#fff5e6;padding:16px 18px;display:flex;justify-content:space-between;align-items:center}
+.modal-head h2{margin:0;color:#60391f;font-size:19px}
+.close{border:0;background:transparent;font-size:24px;cursor:pointer;line-height:1}
+.modal-body{padding:14px 18px 20px;overflow:auto;max-height:calc(90vh - 64px)}
+
+.mode-tabs{display:flex;gap:8px;margin-bottom:14px}
+.mode-tabs button{flex:1;border:1px solid #d8c4a3;background:#fffaf2;color:#573b28;border-radius:10px;padding:9px 10px;font-size:14px;cursor:pointer}
+.mode-tabs button.active{background:#6c472c;color:#fff;border-color:#6c472c;font-weight:700}
+
+.history-list{display:flex;flex-direction:column;gap:10px}
+.history-item{border:1px solid #ead9be;background:#fffaf2;border-radius:12px;padding:11px 12px}
+.history-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.history-title{font-weight:700;font-size:15px}
+.muted{font-size:12px;color:#887763;margin-top:3px}
+.history-intro{font-size:13px;color:#4f3727;white-space:pre-wrap;margin:8px 0 0;line-height:1.45}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.thumbs img{width:56px;height:56px;object-fit:cover;border-radius:6px;border:1px solid #e2d1b6}
+.actions{display:flex;gap:6px;flex-shrink:0}
+.actions button{border:0;background:#efe3d0;color:#4e3320;padding:6px 9px;border-radius:7px;font-size:12px;cursor:pointer}
+.empty{text-align:center;color:#95836d;padding:24px 8px;font-size:14px}
+
+label{display:block;font-weight:700;margin:11px 0 5px;color:#60432d;font-size:14px}
+input,textarea{width:100%;padding:10px;border:1px solid #d9c9b2;border-radius:9px;font:inherit;background:#fff}
+textarea{min-height:92px;resize:vertical}
+.photo-box{border:2px dashed #c7a36d;border-radius:12px;padding:12px;text-align:center;background:#fffaf2;cursor:pointer;font-size:13px}
 .photo-box input{display:none}
-.preview,.detail-photos{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.preview img{width:90px;height:90px;object-fit:cover;border-radius:8px}
-.detail-photos img{width:100%;max-width:260px;height:auto;border-radius:10px}
-.save{width:100%;margin-top:18px;background:#6c472c;color:#fff;border:0;border-radius:10px;padding:13px;font-size:16px;cursor:pointer}
-.note{font-size:12px;color:#887763;line-height:1.5}
-.detail-meta{font-size:13px;color:#7a6349;margin-bottom:12px}
-.detail-intro{white-space:pre-wrap;line-height:1.6;margin:0}
-@media(max-width:500px){.records{padding:12px}.record{align-items:flex-start}.actions button{padding:7px}}
+.preview{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.preview img{width:64px;height:64px;object-fit:cover;border-radius:7px}
+.save{width:100%;margin-top:14px;background:#6c472c;color:#fff;border:0;border-radius:10px;padding:12px;font-size:15px;cursor:pointer}
+.warn{background:#fff2dc;border:1px solid #e5b869;color:#6c4312;border-radius:9px;padding:9px 11px;font-size:12px;margin-bottom:10px;display:none}
+.note{font-size:11px;color:#887763;margin:8px 0 0;line-height:1.45}
 </style>
 </head>
 <body>
@@ -64,69 +64,70 @@ textarea{min-height:110px;resize:vertical}
 <main>
   <section class="hero" aria-label="예술문화 활동일지 메뉴">
     <img src="cul.png" alt="영화, 공연, 전시, 여행 메뉴 이미지">
-    <button type="button" class="hotspot movie" aria-label="영화 기록 작성" data-category="영화"></button>
-    <button type="button" class="hotspot show" aria-label="공연 기록 작성" data-category="공연"></button>
-    <button type="button" class="hotspot exhibit" aria-label="전시 기록 작성" data-category="전시"></button>
-    <button type="button" class="hotspot travel" aria-label="여행 기록 작성" data-category="여행"></button>
+    <button type="button" class="hotspot movie" aria-label="영화 기록" data-category="영화"></button>
+    <button type="button" class="hotspot show" aria-label="공연 기록" data-category="공연"></button>
+    <button type="button" class="hotspot exhibit" aria-label="전시 기록" data-category="전시"></button>
+    <button type="button" class="hotspot travel" aria-label="여행 기록" data-category="여행"></button>
   </section>
-  <p class="hint">그림 속 영화·공연·전시·여행 칸을 클릭하면 기록창이 열립니다.</p>
-  <section class="records">
-    <div class="records-head">
-      <h2 id="listTitle">나의 활동 기록</h2>
-      <button type="button" class="toggle-btn" id="toggleList">자료 펼치기</button>
-    </div>
-    <div class="storage-warn" id="storageWarn"></div>
-    <div id="recordsBody" style="display:none">
-      <div class="tabs" id="tabs"></div>
-      <div id="recordList"></div>
-    </div>
-  </section>
+  <p class="hint">그림 속 영화·공연·전시·여행 칸을 누르면 해당 기록창이 열립니다.</p>
 </main>
 
 <dialog id="editor">
   <div class="modal-head">
-    <h2 id="modalTitle">활동 기록 작성</h2>
-    <button class="close" type="button" id="close">×</button>
+    <h2 id="modalTitle">영화</h2>
+    <button class="close" type="button" id="close" aria-label="닫기">×</button>
   </div>
-  <form id="recordForm">
-    <label for="title">제목</label><input id="title" required placeholder="영화명, 공연명, 전시명 또는 여행지">
-    <label for="date">날짜</label><input id="date" type="date" required>
-    <label for="place">장소</label><input id="place" placeholder="극장, 공연장, 미술관, 여행지 등">
-    <label for="companions">누구와 함께했나요?</label><input id="companions" placeholder="가족, 친구, 동료, 혼자 등">
-    <label for="intro">작품이나 공연 소개 / 여행 기록</label><textarea id="intro" placeholder="작품 내용, 줄거리, 출연진, 인상 깊었던 장면이나 여행 이야기를 적어주세요."></textarea>
-    <label>사진 첨부</label>
-    <label class="photo-box" for="photos">🖼️ 사진 그림칸을 클릭해 사진 선택하기<br><span class="note">여러 장 선택할 수 있습니다. (저장 공간 절약을 위해 자동 압축됩니다.)</span><input id="photos" type="file" accept="image/*" multiple></label>
-    <div class="preview" id="preview"></div>
-    <button class="save" type="submit">기록 저장하기</button>
-    <p class="note">기록은 이 브라우저의 저장공간에 보관됩니다. 브라우저 데이터 삭제 시 기록도 삭제될 수 있습니다.</p>
-  </form>
-</dialog>
+  <div class="modal-body">
+    <div class="warn" id="storageWarn"></div>
+    <div class="mode-tabs">
+      <button type="button" id="tabHistory" class="active">이전 기록</button>
+      <button type="button" id="tabForm">새 기록 추가</button>
+    </div>
 
-<dialog id="detailModal">
-  <div class="modal-head">
-    <h2 id="detailTitle">기록 상세</h2>
-    <button class="close" type="button" id="closeDetail">×</button>
-  </div>
-  <div class="detail-body">
-    <div class="detail-meta" id="detailMeta"></div>
-    <p class="detail-intro" id="detailIntro"></p>
-    <div class="detail-photos" id="detailPhotos"></div>
+    <div id="historyView" class="history-list"></div>
+
+    <form id="recordForm" style="display:none">
+      <label for="title">제목</label>
+      <input id="title" required placeholder="제목 입력">
+      <label for="date">날짜</label>
+      <input id="date" type="date" required>
+      <label for="place">장소</label>
+      <input id="place" placeholder="극장, 공연장, 미술관, 여행지 등">
+      <label for="companions">함께한 사람</label>
+      <input id="companions" placeholder="가족, 친구, 혼자 등">
+      <label for="intro">기록 내용</label>
+      <textarea id="intro" placeholder="인상 깊었던 장면이나 메모를 짧게 적어주세요."></textarea>
+      <label>사진 첨부 (작은 크기로 자동 압축)</label>
+      <label class="photo-box" for="photos">
+        🖼️ 사진 선택 (최대 4장 권장)
+        <input id="photos" type="file" accept="image/*" multiple>
+      </label>
+      <div class="preview" id="preview"></div>
+      <button class="save" type="submit" id="saveBtn">기록 저장</button>
+      <p class="note">저장공간 절약을 위해 사진은 480px 이하로 줄여서 보관됩니다.</p>
+    </form>
   </div>
 </dialog>
 
 <script>
-const categories=["전체","영화","공연","전시","여행"];
 const STORAGE_KEY="cultureDiaryRecords";
-let selectedCategory="전체", editingId=null, currentCategory="영화", chosenFiles=[], listCollapsed=true, fileLoaded=false;
+const MAX_PHOTOS=4;
 const $=id=>document.getElementById(id);
-const dialog=$("editor"), detailModal=$("detailModal");
+const dialog=$("editor");
+
+let currentCategory="영화";
+let activeTab="history";
+let editingId=null;
+let chosenPhotos=[];
+let records=[];
 
 function isPlaceholder(r){
   return r && r.id==="rec-001" && r.title==="여기에 영화 제목 입력";
 }
 
-let records=[];
-try{records=(JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]")||[]).filter(r=>!isPlaceholder(r))}catch(e){records=[]}
+try{
+  records=(JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]")||[]).filter(r=>!isPlaceholder(r));
+}catch{records=[]}
 
 function showWarn(msg){
   const el=$("storageWarn");
@@ -139,30 +140,13 @@ function persist(){
     localStorage.setItem(STORAGE_KEY,JSON.stringify(records));
     showWarn("");
     return true;
-  }catch(e){
-    showWarn("브라우저 저장 공간이 가득 차서 기록이 저장되지 않았습니다. 사진을 줄여 다시 시도해 주세요.");
+  }catch{
+    showWarn("브라우저 저장공간이 가득 찼습니다. 오래된 기록이나 사진을 삭제해 주세요.");
     return false;
   }
 }
 
-async function loadFromFile(force=false){
-  if(fileLoaded && !force)return;
-  try{
-    const res=await fetch("./records.json?v="+Date.now(),{cache:"no-store"});
-    if(!res.ok)return;
-    const fileRecords=await res.json();
-    if(!Array.isArray(fileRecords))return;
-    const byId=new Map();
-    fileRecords.filter(r=>r && r.id && !isPlaceholder(r)).forEach(r=>byId.set(r.id,r));
-    records.filter(r=>r && r.id && !isPlaceholder(r)).forEach(r=>byId.set(r.id,r));
-    records=[...byId.values()];
-    fileLoaded=true;
-    persist();
-    render();
-  }catch(e){}
-}
-
-function compressImage(file,maxSide=1000,quality=0.72){
+function shrinkPhoto(file,maxSide=480,quality=0.55){
   return new Promise(resolve=>{
     const reader=new FileReader();
     reader.onload=()=>{
@@ -175,58 +159,147 @@ function compressImage(file,maxSide=1000,quality=0.72){
         canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
         resolve(canvas.toDataURL("image/jpeg",quality));
       };
-      img.onerror=()=>resolve(reader.result);
+      img.onerror=()=>resolve("");
       img.src=reader.result;
     };
+    reader.onerror=()=>resolve("");
     reader.readAsDataURL(file);
   });
 }
 
-function openEditor(category,record=null){
-  currentCategory=category;editingId=record?.id??null;chosenFiles=[];
-  $("modalTitle").textContent=(record?"기록 수정":"기록 작성")+" · "+category;
+function setTab(tab){
+  activeTab=tab;
+  $("tabHistory").classList.toggle("active",tab==="history");
+  $("tabForm").classList.toggle("active",tab==="form");
+  $("historyView").style.display=tab==="history"?"flex":"none";
+  $("recordForm").style.display=tab==="form"?"block":"none";
+  if(tab==="history")renderHistory();
+}
+
+function resetForm(record=null){
+  editingId=record?.id??null;
+  chosenPhotos=[...(record?.photos||[])].slice(0,MAX_PHOTOS);
   $("title").value=record?.title||"";
   $("date").value=record?.date||new Date().toISOString().slice(0,10);
   $("place").value=record?.place||"";
   $("companions").value=record?.companions||"";
   $("intro").value=record?.intro||"";
-  $("photos").value="";$("preview").innerHTML="";
-  (record?.photos||[]).forEach(src=>addPreview(src));
-  dialog.showModal();
+  $("photos").value="";
+  $("saveBtn").textContent=record?"수정 내용 저장":"기록 저장";
+  renderPreview();
 }
 
-function openDetail(r){
-  $("detailTitle").textContent=r.title;
-  $("detailMeta").textContent=`${r.date} · ${r.category}${r.place?" · "+r.place:""}${r.companions?" · 함께한 사람: "+r.companions:""}`;
-  $("detailIntro").textContent=r.intro||"작성된 내용이 없습니다.";
-  $("detailPhotos").innerHTML="";
-  (r.photos||[]).forEach(src=>{const img=document.createElement("img");img.src=src;$("detailPhotos").appendChild(img)});
-  detailModal.showModal();
+function renderPreview(){
+  const box=$("preview");
+  box.innerHTML="";
+  chosenPhotos.forEach((src,idx)=>{
+    const img=document.createElement("img");
+    img.src=src;
+    img.title="클릭 시 제거";
+    img.style.cursor="pointer";
+    img.onclick=()=>{chosenPhotos.splice(idx,1);renderPreview();};
+    box.appendChild(img);
+  });
 }
 
-document.querySelectorAll(".hotspot").forEach(b=>b.addEventListener("click",()=>openEditor(b.dataset.category)));
+function openCategory(category){
+  currentCategory=category;
+  const count=records.filter(r=>r.category===category).length;
+  $("modalTitle").textContent=`${category} 활동일지`;
+  $("tabHistory").textContent=`이전 기록 (${count})`;
+  resetForm(null);
+  setTab("history");
+  if(!dialog.open)dialog.showModal();
+}
+
+function renderHistory(){
+  const list=records
+    .filter(r=>r.category===currentCategory)
+    .sort((a,b)=>b.date.localeCompare(a.date));
+  $("tabHistory").textContent=`이전 기록 (${list.length})`;
+  const box=$("historyView");
+  box.innerHTML="";
+  if(!list.length){
+    box.innerHTML='<div class="empty">아직 저장된 기록이 없습니다. [새 기록 추가]를 눌러 남겨보세요.</div>';
+    return;
+  }
+  list.forEach(r=>{
+    const item=document.createElement("div");
+    item.className="history-item";
+
+    const top=document.createElement("div");
+    top.className="history-top";
+
+    const info=document.createElement("div");
+    const title=document.createElement("div");
+    title.className="history-title";
+    title.textContent=r.title;
+    const meta=document.createElement("div");
+    meta.className="muted";
+    meta.textContent=`${r.date}${r.place?" · "+r.place:""}${r.companions?" · "+r.companions:""}`;
+    info.append(title,meta);
+
+    const actions=document.createElement("div");
+    actions.className="actions";
+    const editBtn=document.createElement("button");
+    editBtn.type="button";
+    editBtn.textContent="수정";
+    editBtn.onclick=()=>{resetForm(r);setTab("form");};
+
+    const delBtn=document.createElement("button");
+    delBtn.type="button";
+    delBtn.textContent="삭제";
+    delBtn.onclick=()=>{
+      if(!confirm("이 기록을 삭제할까요?"))return;
+      records=records.filter(x=>x.id!==r.id);
+      persist();
+      renderHistory();
+    };
+    actions.append(editBtn,delBtn);
+    top.append(info,actions);
+    item.appendChild(top);
+
+    if(r.intro){
+      const intro=document.createElement("p");
+      intro.className="history-intro";
+      intro.textContent=r.intro;
+      item.appendChild(intro);
+    }
+    if(r.photos?.length){
+      const thumbs=document.createElement("div");
+      thumbs.className="thumbs";
+      r.photos.forEach(src=>{
+        const img=document.createElement("img");
+        img.src=src;
+        thumbs.appendChild(img);
+      });
+      item.appendChild(thumbs);
+    }
+    box.appendChild(item);
+  });
+}
+
+document.querySelectorAll(".hotspot").forEach(btn=>{
+  btn.addEventListener("click",()=>openCategory(btn.dataset.category));
+});
 $("close").onclick=()=>dialog.close();
-$("closeDetail").onclick=()=>detailModal.close();
-$("toggleList").onclick=async()=>{
-  listCollapsed=!listCollapsed;
-  render();
-  if(!listCollapsed)await loadFromFile();
-};
+$("tabHistory").onclick=()=>setTab("history");
+$("tabForm").onclick=()=>{resetForm(null);setTab("form");};
 
 $("photos").addEventListener("change",async e=>{
-  chosenFiles=[...e.target.files];
-  $("preview").innerHTML="";
-  for(const file of chosenFiles){
-    const compressed=await compressImage(file);
-    addPreview(compressed);
+  const files=[...e.target.files];
+  for(const file of files){
+    if(chosenPhotos.length>=MAX_PHOTOS)break;
+    const small=await shrinkPhoto(file);
+    if(small)chosenPhotos.push(small);
   }
+  renderPreview();
+  e.target.value="";
 });
-function addPreview(src){const img=document.createElement("img");img.src=src;$("preview").appendChild(img)}
 
-$("recordForm").addEventListener("submit",async e=>{
+$("recordForm").addEventListener("submit",e=>{
   e.preventDefault();
-  const old=records.find(r=>r.id===editingId);
-  const newPhotos=await Promise.all(chosenFiles.map(file=>compressImage(file)));
+  const prev=records;
   const item={
     id:editingId||(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2)),
     category:currentCategory,
@@ -235,47 +308,13 @@ $("recordForm").addEventListener("submit",async e=>{
     place:$("place").value.trim(),
     companions:$("companions").value.trim(),
     intro:$("intro").value.trim(),
-    photos:[...(old?.photos||[]),...newPhotos]
+    photos:chosenPhotos.slice(0,MAX_PHOTOS)
   };
-  const prev=records;
-  if(editingId)records=records.map(r=>r.id===editingId?item:r);else records.push(item);
-  if(!persist()){
-    records=prev;
-    return;
-  }
-  dialog.close();render();
+  records=editingId?records.map(r=>r.id===editingId?item:r):[...records,item];
+  if(!persist()){records=prev;return;}
+  resetForm(null);
+  setTab("history");
 });
-
-function render(){
-  $("recordsBody").style.display=listCollapsed?"none":"block";
-  $("toggleList").textContent=listCollapsed?"자료 펼치기":"자료 접기";
-  $("tabs").innerHTML="";
-  categories.forEach(c=>{
-    const b=document.createElement("button");
-    b.type="button";
-    b.textContent=c;
-    b.className=c===selectedCategory?"active":"";
-    b.onclick=()=>{selectedCategory=c;render()};
-    $("tabs").appendChild(b);
-  });
-  $("listTitle").textContent=selectedCategory==="전체"?"나의 활동 기록":selectedCategory+" 기록";
-  const list=records.filter(r=>selectedCategory==="전체"||r.category===selectedCategory).sort((a,b)=>b.date.localeCompare(a.date));
-  $("recordList").innerHTML="";
-  if(!list.length){$("recordList").innerHTML='<div class="empty">아직 저장된 기록이 없습니다.</div>';return}
-  list.forEach(r=>{
-    const row=document.createElement("div");row.className="record";
-    const info=document.createElement("div");info.className="record-info";info.onclick=()=>openDetail(r);
-    const strong=document.createElement("strong");strong.textContent=r.title;
-    const meta=document.createElement("div");meta.className="muted";meta.textContent=`${r.date} · ${r.category}${r.place?" · "+r.place:""}`;
-    info.append(strong,meta);
-    const actions=document.createElement("div");actions.className="actions";
-    const edit=document.createElement("button");edit.type="button";edit.textContent="수정";edit.onclick=()=>openEditor(r.category,r);
-    const del=document.createElement("button");del.type="button";del.textContent="삭제";del.onclick=()=>{if(confirm("이 기록을 삭제할까요?")){records=records.filter(x=>x.id!==r.id);persist();render()}};
-    actions.append(edit,del);row.append(info,actions);$("recordList").appendChild(row);
-  });
-}
-
-render();
 </script>
 </body>
 </html>
